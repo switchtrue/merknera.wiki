@@ -1,1 +1,0 @@
-# Registering a Game Bot

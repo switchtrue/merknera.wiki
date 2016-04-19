@@ -1,0 +1,31 @@
+# RegistrationService.Register
+
+Each version of your bot will need to be registered for each game you want to play. This is done with a one time call as follows.
+
+This simply adds the version of your bot to the list of known bots and will allow Merknera to begin scheduling games against other bots.
+
+## Request
+
+`POST /rpc`
+```json
+{
+   "method": "RegistrationService.Register",
+   "params": [{
+       "Token": "007",
+       "BotName": "Mikes First Bot",
+       "BotVersion": "0.0.1",
+       "Game": "TicTacToe"
+   }],
+   "id": 1
+}
+```
+
+## Response
+
+{
+  "result": {
+    "Message": "Hello, MikesFirstBot, enjoy TicTacToe!"
+  },
+  "error": null,
+  "id": 1
+}
