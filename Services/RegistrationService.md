@@ -11,10 +11,10 @@ This simply adds the version of your bot to the list of known bots and will allo
 {
    "method": "RegistrationService.Register",
    "params": [{
-       "Token": "007",
        "BotName": "Mikes First Bot",
        "BotVersion": "0.0.1",
-       "Game": "TicTacToe"
+       "Game": "TicTacToe",
+       "RpcUrl": "http://myurl.com/path/to/prc/endpoint"
    }],
    "id": 1
 }
