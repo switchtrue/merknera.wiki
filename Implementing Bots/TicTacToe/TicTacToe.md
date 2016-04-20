@@ -93,7 +93,9 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ##### Response Body
 ```json
 {
-   "result": 7,
+   "result": {
+       "position": 7
+   },
    "error": null,
    "id": 1
 }
