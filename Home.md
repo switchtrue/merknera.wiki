@@ -6,6 +6,8 @@ Merknera is a platform for playing bots made in any programming language against
 
 # Available Games
 
+The following games are currently supported by Merknera and full implementation details can be found by clicking on the links below.
+
 - [Snap](https://github.com/mleonard87/merknera/wiki/Snap)
 - [Tic-Tac-Toe](https://github.com/mleonard87/merknera/wiki/TicTacToe)
 
