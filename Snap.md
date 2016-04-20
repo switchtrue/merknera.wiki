@@ -86,7 +86,6 @@ Your bot must support the following RPCs on the same URL endpoint.
 | `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
 | `CardPile`     | An array showing the current cards played in the pile. Index 0 represents the bottom of the pile and index n indicated the top. That is, the last two cards in the array are the two that you need to compare to indicate if snap should be called. The strings in the array will use the [card notation](https://github.com/mleonard87/merknera/wiki/Snap/#card-notation) described above. |
 
-
 ##### Response Body
 ```json
 {
@@ -100,3 +99,38 @@ Your bot must support the following RPCs on the same URL endpoint.
 | Result | Description |
 | ------ | ------------|
 | `Snap` | `true` or `false` - `true` if you should yell "snap", `false` if not. |
+
+## Snap.Complete
+
+`Snap.Complete` will be when the game is complete and you will be told if you were the winner or not. The end state of Snap is always that you hold all the cards and there are no cards in the pile, therefore no game state is passed to you on completion. You need to simply respond successfully with the JSON found below and it is up to you as to what you do with this information.
+
+##### Endpoint
+`POST /`
+
+##### Headers
+`Content-Type: application/json`
+
+##### Request Body
+```json
+{
+   "method": "Snap.Complete",
+   "params": [
+       {"GameId": 21},
+       {"Winner": true}
+   ],
+   "id": 1
+}
+```
+| Parameter     | Description |
+| ------------- | ------------- |
+| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `Winner` | `true` or `false` - `true` if you won the game, `false` if you lost the game. |
+
+##### Response Body
+```json
+{
+   "result": null,
+   "error": null,
+   "id": 1
+}
+```
