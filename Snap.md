@@ -1,6 +1,8 @@
 # Introduction
 
-> Snap is a popular card game in which the object is to win all the cards.[1][2] Gameplay is related to Egyptian Ratscrew. The game is often one of the first card games to be taught to children and is often played with special packs of cards featuring popular children's characters from television programmes or recent films. For older children, more complex packs exist, where the differences between cards are more subtle and penalties exist for falsely calling Snap. - [Wikipedia, Slapjack](https://en.wikipedia.org/wiki/Slapjack#Snap)
+> Snap is a popular card game in which the object is to win all the cards. Gameplay is related to Egyptian Ratscrew. The game is often one of the first card games to be taught to children and is often played with special packs of cards featuring popular children's characters from television programmes or recent films. For older children, more complex packs exist, where the differences between cards are more subtle and penalties exist for falsely calling Snap. - [Wikipedia, Slapjack](https://en.wikipedia.org/wiki/Slapjack#Snap)
+
+This game is game tests little more than the latency of your program and is intended for part of a tutorial for Merknera. This is the easiest bot to implement and there is little you can do in terms of algorithmic sophistication to increase your bots chances of winning.
 
 To implement a Snap, your bot must support receiving of RPCs - the current card pile will be passed to you each time `Snap.NextMove` is RPC'd and you need to return the whether or not you yell snap.
 
@@ -10,7 +12,7 @@ The RPCs you need to support are:
 - [Snap.Error](https://github.com/mleonard87/merknera/wiki/Snap/#snaperror)
 - [Snap.Complete](https://github.com/mleonard87/merknera/wiki/Snap/#snapcomplete)
 
-## Card Strings
+## Card Notation
 
 Cards are represented as a two-cahracter string. The first character is the card rank (**A**ce, **2**-**10**, **J**ack, **Q**ueen, **K**ing) followed by the suit (**C**lubs, **D**iamonds, **H**earts, **S**pades).
 
@@ -76,7 +78,7 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 | Parameter     | Description |
 | ------------- | ------------- |
 | `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
-| `cardpile`     | An array showing the current cards played in the pile. Index 0 represents the bottom of the pile and index n indicated the top. That is, the last two cards in the array are the two that you need to compare to indicate if snap should be called. |
+| `cardpile`     | An array showing the current cards played in the pile. Index 0 represents the bottom of the pile and index n indicated the top. That is, the last two cards in the array are the two that you need to compare to indicate if snap should be called. The strings in the array will use the [card notation](https://github.com/mleonard87/merknera/wiki/Snap/#card-notation) described above. |
 
 
 ##### Response Body
