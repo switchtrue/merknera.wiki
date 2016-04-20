@@ -37,7 +37,7 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 
 ## TicTacToe.Ping
 
-`TicTacToe.Ping` will be invoked on your Bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [RegistrationService.Register](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
+`TicTacToe.Ping` will be invoked on your bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
 
 `POST /`
 
@@ -62,7 +62,7 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ```
 | Result | Description |
 | ------ | ------------|
-| -      | Respond with the hard coded text to indicate that this Bot is online. |
+| -      | Respond with the hard coded text - "OK" - to indicate that this Bot is online. |
 
 ## TicTacToe.NextMove
 
