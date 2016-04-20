@@ -74,7 +74,7 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ##### Request Body
 ```json
 {
-   "method": "TicTacToe.Ping",
+   "method": "TicTacToe.NextMove",
    "params": [
        {"gameid": 78},
        {"mark": "X"},
