@@ -93,4 +93,4 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ```
 | Result | Description |
 | ------ | ------------|
-| `Snap` | `true` of `false` - `true` if you should yell "snap", `false` if not. |
+| `Snap` | `true` or `false` - `true` if you should yell "snap", `false` if not. |
