@@ -69,6 +69,8 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 ## TicTacToe.NextMove
 
+`TicTacToe.NextMove` will be called to get the position on the board for where you wish to place your next mark. You will be passed the current state of the board. This RPC will be called when it is your turn to play.
+
 ##### Endpoint
 `POST /`
 
