@@ -5,7 +5,7 @@
 To implement a Tic-Tac-Toe, your bot must support receiving of RPCs - the current game state will be passed to you each time `TicTacToe.NextMove` is RPC'd and you need to return the position of your next move.
 
 The RPCs you need to support are:
-- [TicTacToe.Ping](https://github.com/mleonard87/merknera/wiki/TicTacToe/#tictactoeping)
+- [Status.Ping](https://github.com/mleonard87/merknera/wiki/TicTacToe/#tictactoeping)
 - [TicTacToe.NextMove](https://github.com/mleonard87/merknera/wiki/TicTacToe/#tictactoenextmove)
 - [TicTacToe.Error](https://github.com/mleonard87/merknera/wiki/TicTacToe/#tictactoeerror)
 - [TicTacToe.Complete](https://github.com/mleonard87/merknera/wiki/TicTacToe/#tictactoecomplete)
@@ -35,9 +35,9 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 
 # RPCs
 
-## TicTacToe.Ping
+## Status.Ping
 
-`TicTacToe.Ping` will be invoked on your bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
+`Status.Ping` will be invoked on your bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
 
 `POST /`
 
@@ -76,9 +76,9 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 {
    "method": "TicTacToe.NextMove",
    "params": [
-       {"gameid": 78},
-       {"mark": "X"},
-       {"gamestate": ["O", "X", "O", null, "O", null, null, "X", null]}
+       {"GameId": 78},
+       {"Mark": "X"},
+       {"GameState": ["O", "X", "O", null, "O", null, null, "X", null]}
    ],
    "id": 1
 }
@@ -94,7 +94,7 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ```json
 {
    "result": {
-       "position": 7
+       "Position": 7
    },
    "error": null,
    "id": 1
