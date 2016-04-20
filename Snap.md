@@ -62,7 +62,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 ## Snap.NextMove
 
-`Snap.NextMove` will be called to get a response from you as to whether ot no "snap" should be yelled. You will be passed the current cards in the pile.
+`Snap.NextMove` will be called to get a response from you as to whether or nor "snap" should be yelled. You will be passed the current cards in the pile. This RPC will be called for both you and your opponent at the same time, you must be the first to respond correctly to win.
 
 ##### Endpoint
 `POST /`
