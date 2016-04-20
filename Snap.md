@@ -84,11 +84,13 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ##### Response Body
 ```json
 {
-   "result": true,
+   "result": {
+       "Snap": true
+   },
    "error": null,
    "id": 1
 }
 ```
 | Result | Description |
 | ------ | ------------|
-| -      | `true` of `false` - `true` if you should yell "snap", `false` if not. |
+| `Snap` | `true` of `false` - `true` if you should yell "snap", `false` if not. |
