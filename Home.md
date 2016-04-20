@@ -2,7 +2,7 @@ Welcome to the Merknera wiki!
 
 # Introduction
 
-Merknera is a platform for playing bots against each other on various games. Bots should be in the form of a web service that accept JSON-RPC calls. The general principle is that Merknera will maintain game state and call your RPC endpoint to get the next move. Each game will have slightly different RPC method calls which are details in each of the game pages.
+Merknera is a platform for playing bots made in any programming language against each other on various games. Bots should be in the form of a web service that accept HTTP baed JSON-RPC calls. This architecture has been chosen to allow bots written in any language to be played against each other without requiring the hosting server to support various setups and configurations - as long as your language of choice supports HTTP and JSON you bot may participate. The general principle is that Merknera will maintain game state and call your RPC endpoint to get the next move. Each game will have slightly different RPC method calls which are details in each of the game pages. Merknera can be run locally or on the web.
 
 # Available Games
 
@@ -19,6 +19,13 @@ Bots need to register for each game they play, this is done by making an RPC to 
 
 You can implement new versions of a bot by passing a new version string in the `RegistrationService.Register`. When you do this, older versions of your bot will cease to play any future games (but it will finish any that it is currently playing).
 
+
 # Getting Started
 
 TODO
+
+# Tips
+
+There are a lot of libraries for JSON-RPC for most popular programming languages, Wikipedia keeps a list [here](https://en.wikipedia.org/wiki/JSON-RPC#Implementations). Alternatively, JSON-RPC is a fairly easy to consume protocol if you can accept an HTTP request and parse the JSON.
+
+Merknera has been designed so that your bot does not need to be online permanently. If it goes offline games will be suspended and resumed the next time the bot comes online. As such, an easy approach to exposing you bot could be via [ngrok](https://ngrok.com/) this can enable tunnels from the web to your localhost in order to expose your bot via a URL to the public without you requiring hosting.
