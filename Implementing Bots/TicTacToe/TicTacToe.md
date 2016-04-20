@@ -74,6 +74,7 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 {
    "method": "TicTacToe.Ping",
    "params": [
+       {"gameid": 78},
        {"mark": "X"},
        {"gamestate": ["O", "X", "O", null, "O", null, null, "X", null]}
    ],
@@ -82,8 +83,9 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| mark          | The mark that has been allocated to you either "X" or "O". |
-| gamestate     | An array indicating where plays have currently been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
+| `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `mark`         | The mark that has been allocated to you either "X" or "O". |
+| `gamestate`     | An array indicating where plays have currently been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
 
 
 ##### Response Body
