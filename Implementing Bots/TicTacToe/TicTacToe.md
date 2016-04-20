@@ -35,6 +35,8 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 
 # RPCs
 
+Your bot must support the following RPCs on the same URL endpoint.
+
 ## Status.Ping
 
 `Status.Ping` will be invoked on your bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
