@@ -9,8 +9,8 @@ To implement a Snap, your bot must support receiving of RPCs - the current card 
 The RPCs you need to support are:
 - [Status.Ping](https://github.com/mleonard87/merknera/wiki/Snap/#statusping)
 - [Snap.NextMove](https://github.com/mleonard87/merknera/wiki/Snap/#snapnextmove)
-- [Snap.Error](https://github.com/mleonard87/merknera/wiki/Snap/#snaperror)
 - [Snap.Complete](https://github.com/mleonard87/merknera/wiki/Snap/#snapcomplete)
+- [Snap.Error](https://github.com/mleonard87/merknera/wiki/Snap/#snaperror)
 
 ## Card Notation
 
