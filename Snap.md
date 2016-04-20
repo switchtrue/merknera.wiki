@@ -7,7 +7,7 @@ This game is game tests little more than the latency of your program and is inte
 To implement a Snap, your bot must support receiving of RPCs - the current card pile will be passed to you each time `Snap.NextMove` is RPC'd and you need to return the whether or not you yell snap.
 
 The RPCs you need to support are:
-- [Snap.Ping](https://github.com/mleonard87/merknera/wiki/Snap/#snapping)
+- [Status.Ping](https://github.com/mleonard87/merknera/wiki/Snap/#statusping)
 - [Snap.NextMove](https://github.com/mleonard87/merknera/wiki/Snap/#snapnextmove)
 - [Snap.Error](https://github.com/mleonard87/merknera/wiki/Snap/#snaperror)
 - [Snap.Complete](https://github.com/mleonard87/merknera/wiki/Snap/#snapcomplete)
@@ -28,9 +28,9 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 
 # RPCs
 
-## Snap.Ping
+## Status.Ping
 
-`Snap.Ping` will be invoked on your Bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
+`Status.Ping` will be invoked on your Bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
 
 `POST /`
 
@@ -40,7 +40,7 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 ##### Request Body
 ```json
 {
-   "method": "Snap.Ping",
+   "method": "Status.Ping",
    "id": 1
 }
 ```
@@ -69,16 +69,16 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 {
    "method": "Snap.NextMove",
    "params": [
-       {"gameid": 21},
-       {"cardpile": ["AH", "JS", "5H", "6H", "AH", "6J"]}
+       {"GameId": 21},
+       {"CardPile": ["AH", "JS", "5H", "6H", "AH", "6J"]}
    ],
    "id": 1
 }
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
-| `cardpile`     | An array showing the current cards played in the pile. Index 0 represents the bottom of the pile and index n indicated the top. That is, the last two cards in the array are the two that you need to compare to indicate if snap should be called. The strings in the array will use the [card notation](https://github.com/mleonard87/merknera/wiki/Snap/#card-notation) described above. |
+| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `CardPile`     | An array showing the current cards played in the pile. Index 0 represents the bottom of the pile and index n indicated the top. That is, the last two cards in the array are the two that you need to compare to indicate if snap should be called. The strings in the array will use the [card notation](https://github.com/mleonard87/merknera/wiki/Snap/#card-notation) described above. |
 
 
 ##### Response Body
