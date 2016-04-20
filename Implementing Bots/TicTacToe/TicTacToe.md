@@ -41,6 +41,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 `Status.Ping` will be invoked on your bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
 
+##### Endpoint
 `POST /`
 
 ##### Headers
@@ -68,6 +69,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 ## TicTacToe.NextMove
 
+##### Endpoint
 `POST /`
 
 ##### Headers
@@ -105,4 +107,3 @@ Your bot must support the following RPCs on the same URL endpoint.
 | Result | Description |
 | ------ | ------------|
 | -      | The position of your next move according for the game board diagram above. |
-
