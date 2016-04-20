@@ -83,7 +83,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `GameId`       | The ID of the current game. This will be the same for all calls of `Snap.NextMove` within the same game. |
 | `CardPile`     | An array showing the current cards played in the pile. Index 0 represents the bottom of the pile and index n indicated the top. That is, the last two cards in the array are the two that you need to compare to indicate if snap should be called. The strings in the array will use the [card notation](https://github.com/mleonard87/merknera/wiki/Snap/#card-notation) described above. |
 
 ##### Response Body
@@ -123,7 +123,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `GameId`       | The ID of the current game. This will be the same for all calls of `Snap.Complete` within the same game. |
 | `Winner` | `true` or `false` - `true` if you won the game, `false` if you lost the game. |
 
 ##### Response Body
@@ -159,7 +159,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `GameId`       | The ID of the current game. This will be the same for all calls of `Snap.Error` within the same game. |
 | `Message` | A message detailing the error. |
 | `ErrorCode` | A code indicating the type of error that occurred. |
 
