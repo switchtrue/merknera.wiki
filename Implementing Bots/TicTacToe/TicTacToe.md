@@ -1,5 +1,7 @@
 # Introduction
 
+> Tic-tac-toe (also known as Noughts and crosses or Xs and Os) is a paper-and-pencil game for two players, X and O, who take turns marking the spaces in a 3×3 grid. The player who succeeds in placing three of their marks in a horizontal, vertical, or diagonal row wins the game - [Wikipedia, Tic-tac-toe](https://en.wikipedia.org/wiki/Tic-tac-toe)
+
 To implement a Tic-Tac-Toe, your bot must support receiving of RPCs - the current game state will be passed to you each time `TicTacToe.NextMove` is RPC'd and you need to return the position of your next move.
 
 The RPCs you need to support are:
@@ -99,5 +101,4 @@ To register your bot with Merknera you will need to call `RegistrationService.Re
 | Result | Description |
 | ------ | ------------|
 | -      | The position of your next move according for the game board diagram above. |
-
 
