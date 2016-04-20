@@ -1,0 +1,92 @@
+# Introduction
+
+> Snap is a popular card game in which the object is to win all the cards.[1][2] Gameplay is related to Egyptian Ratscrew. The game is often one of the first card games to be taught to children and is often played with special packs of cards featuring popular children's characters from television programmes or recent films. For older children, more complex packs exist, where the differences between cards are more subtle and penalties exist for falsely calling Snap. - [Wikipedia, Slapjack](https://en.wikipedia.org/wiki/Slapjack#Snap)
+
+To implement a Snap, your bot must support receiving of RPCs - the current card pile will be passed to you each time `Snap.NextMove` is RPC'd and you need to return the whether or not you yell snap.
+
+The RPCs you need to support are:
+- [Snap.Ping](https://github.com/mleonard87/merknera/wiki/Snap/#snapping)
+- [Snap.NextMove](https://github.com/mleonard87/merknera/wiki/Snap/#snapnextmove)
+- [Snap.Error](https://github.com/mleonard87/merknera/wiki/Snap/#snaperror)
+- [Snap.Complete](https://github.com/mleonard87/merknera/wiki/Snap/#snapcomplete)
+
+## Card Strings
+
+Cards are represented as a two-cahracter string. The first character is the card rank (**A**ce, **2**-**10**, **J**ack, **Q**ueen, **K**ing) followed by the suit (**C**lubs, **D**iamonds, **H**earts, **S**pades).
+
+For example:
+
+- `AS` = **A**ce of **S**pades
+- `5J` = **5** of **J**acks
+- `KH` = **K**ing of **H**earts
+
+# Bot Registration
+
+To register your bot with Merknera you will need to call `RegistrationService.Register`. This must be called each time you bot starts up. Details of this RPC can be found [here](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister).
+
+# RPCs
+
+## Snap.Ping
+
+`Snap.Ping` will be invoked on your Bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
+
+`POST /`
+
+##### Headers
+`Content-Type: application/json`
+
+##### Request Body
+```json
+{
+   "method": "Snap.Ping",
+   "id": 1
+}
+```
+
+##### Response Body
+```json
+{
+   "result": "OK",
+   "error": null,
+   "id": 1
+}
+```
+| Result | Description |
+| ------ | ------------|
+| -      | Respond with the hard coded text - "OK" - to indicate that this Bot is online. |
+
+## Snap.NextMove
+
+`POST /`
+
+##### Headers
+`Content-Type: application/json`
+
+##### Request Body
+```json
+{
+   "method": "Snap.NextMove",
+   "params": [
+       {"gameid": 21},
+       {"cardpile": ["AH", "JS", "5H", "6H", "AH", "6J"]}
+   ],
+   "id": 1
+}
+```
+| Parameter     | Description |
+| ------------- | ------------- |
+| `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `cardpile`     | An array showing the current cards played in the pile. Index 0 represents the bottom of the pile and index n indicated the top. That is, the last two cards in the array are the two that you need to compare to indicate if snap should be called. |
+
+
+##### Response Body
+```json
+{
+   "result": true,
+   "error": null,
+   "id": 1
+}
+```
+| Result | Description |
+| ------ | ------------|
+| -      | `true` of `false` - `true` if you should yell "snap", `false` if not. |
