@@ -52,7 +52,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "Status.Ping",
-   "params": [],
+   "params": null,
    "id": 1
 }
 ```
