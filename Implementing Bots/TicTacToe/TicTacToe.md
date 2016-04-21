@@ -85,11 +85,11 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "TicTacToe.NextMove",
-   "params": [{
+   "params": {
        "gameid": 78,
        "mark": "X",
        "gamestate": ["O", "X", "O", null, "O", null, null, "X", null]
-   }],
+   },
    "id": 1
 }
 ```
@@ -128,12 +128,12 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "TicTacToe.Complete",
-   "params": [{
+   "params": {
        "gameid": 21,
        "winner": true,
        "mark": "X",
        "gamestate": ["O", "X", "O", null, "O", "X", "O", "X", null]
-   }],
+   },
    "id": 1
 }
 ```
@@ -158,11 +158,11 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "TicTacToe.Error",
-   "params": [{
+   "params": {
        "gameid": 21,
        "message": "You played an invalid move, 'X' was already played here.",
        "errorcode": 1548
-   }],
+   },
    "id": 1
 }
 ```
