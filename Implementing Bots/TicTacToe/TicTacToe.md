@@ -85,11 +85,11 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "TicTacToe.NextMove",
-   "params": [
-       {"GameId": 78},
-       {"Mark": "X"},
-       {"GameState": ["O", "X", "O", null, "O", null, null, "X", null]}
-   ],
+   "params": [{
+       "gameid": 78,
+       "mark": "X",
+       "gamestate": ["O", "X", "O", null, "O", null, null, "X", null]
+   }],
    "id": 1
 }
 ```
@@ -104,7 +104,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "result": {
-       "Position": 7
+       "position": 7
    },
    "error": null,
    "id": 1
