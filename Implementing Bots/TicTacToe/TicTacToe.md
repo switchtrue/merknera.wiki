@@ -128,21 +128,21 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "TicTacToe.Complete",
-   "params": [
-       "GameId": 21,
-       "Winner": true,
-       "Mark": "X",
-       "GameState": ["O", "X", "O", null, "O", "X", "O", "X", null]
-   ],
+   "params": [{
+       "gameid": 21,
+       "winner": true,
+       "mark": "X",
+       "gamestate": ["O", "X", "O", null, "O", "X", "O", "X", null]
+   }],
    "id": 1
 }
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.Complete` within the same game. |
-| `Winner` | `true` or `false` - `true` if you won the game, `false` if you lost the game. |
-| `Mark`         | The mark that has been allocated to you either "X" or "O". |
-| `GameState`     | An array indicating the final game state of where plays have been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
+| `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.Complete` within the same game. |
+| `winner` | `true` or `false` - `true` if you won the game, `false` if you lost the game. |
+| `mark`         | The mark that has been allocated to you either "X" or "O". |
+| `gamestate`     | An array indicating the final game state of where plays have been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
 
 ## TicTacToe.Error
 
@@ -159,15 +159,15 @@ Your bot must support the following RPCs on the same URL endpoint.
 {
    "method": "TicTacToe.Error",
    "params": [{
-       "GameId": 21,
-       "Message": "You played an invalid move, 'X' was already played here.",
-       "ErrorCode": 1548
+       "gameid": 21,
+       "message": "You played an invalid move, 'X' was already played here.",
+       "errorcode": 1548
    }],
    "id": 1
 }
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.Error` within the same game. |
-| `Message` | A message detailing the error. |
-| `ErrorCode` | A code indicating the type of error that occurred. |
+| `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.Error` within the same game. |
+| `message` | A message detailing the error. |
+| `errorcode` | A code indicating the type of error that occurred. |
