@@ -52,6 +52,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "Status.Ping",
+   "params": [],
    "id": 1
 }
 ```
@@ -59,9 +60,11 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Response Body
 ```json
 {
-   "result": "OK",
-   "error": null,
-   "id": 1
+  "result": {
+    "ping": "OK"
+  },
+  "error": null,
+  "id": 1
 }
 ```
 | Result | Description |
