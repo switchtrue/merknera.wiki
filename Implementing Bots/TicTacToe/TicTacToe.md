@@ -51,7 +51,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Request Body
 ```json
 {
-   "method": "TicTacToe.Ping",
+   "method": "Status.Ping",
    "id": 1
 }
 ```
