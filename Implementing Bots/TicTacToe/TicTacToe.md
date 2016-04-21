@@ -116,7 +116,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 ## TicTacToe.Complete
 
-`TicTacToe.Complete` will be called when the game is complete and you will be told if you were the winner or not. You will be passed the final game state. You need to simply respond successfully with the JSON found below and it is up to you as to what you do with this information.
+`TicTacToe.Complete` is a notification and therefore does not expect a response. It will be called when the game is complete and you will be told if you were the winner or not. You will be passed the final game state.
 
 ##### Endpoint
 `POST /`
@@ -127,12 +127,12 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Request Body
 ```json
 {
-   "method": "Snap.Complete",
+   "method": "TicTacToe.Complete",
    "params": [
-       {"GameId": 21},
-       {"Winner": true},
-       {"Mark": "X"},
-       {"GameState": ["O", "X", "O", null, "O", "X", "O", "X", null]}
+       "GameId": 21,
+       "Winner": true,
+       "Mark": "X",
+       "GameState": ["O", "X", "O", null, "O", "X", "O", "X", null]
    ],
    "id": 1
 }
@@ -144,18 +144,9 @@ Your bot must support the following RPCs on the same URL endpoint.
 | `Mark`         | The mark that has been allocated to you either "X" or "O". |
 | `GameState`     | An array indicating the final game state of where plays have been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
 
-##### Response Body
-```json
-{
-   "result": null,
-   "error": null,
-   "id": 1
-}
-```
-
 ## TicTacToe.Error
 
-`TicTacToe.Error` will be called when an error in the game is caused by you. For example, playing an illegal move. If this is invoked then you bot will be marked as error and no games will be played until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again and your bot is brought back online. You need to simply respond successfully with the JSON found below and it is up to you as to what you do with this information.
+`TicTacToe.Error` is a notification and therefore does not expect a response. It will be called when an error in the game is caused by you. For example, playing an illegal move. If this is invoked then you bot will be marked as error and no games will be played until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again and your bot is brought back online. You need to simply respond successfully with the JSON found below and it is up to you as to what you do with this information.
 
 ##### Endpoint
 `POST /`
@@ -167,11 +158,11 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```json
 {
    "method": "TicTacToe.Error",
-   "params": [
-       {"GameId": 21},
-       {"Message": "You played an invalid move, 'X' was already played here."},
-       {"ErrorCode": 1548}
-   ],
+   "params": [{
+       "GameId": 21,
+       "Message": "You played an invalid move, 'X' was already played here.",
+       "ErrorCode": 1548
+   }],
    "id": 1
 }
 ```
@@ -180,12 +171,3 @@ Your bot must support the following RPCs on the same URL endpoint.
 | `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.Error` within the same game. |
 | `Message` | A message detailing the error. |
 | `ErrorCode` | A code indicating the type of error that occurred. |
-
-##### Response Body
-```json
-{
-   "result": null,
-   "error": null,
-   "id": 1
-}
-```
