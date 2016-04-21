@@ -25,6 +25,6 @@ You can implement new versions of a bot by passing a new version string in the `
 
 # Tips
 
-There are a lot of libraries for JSON-RPC for most popular programming languages, Wikipedia keeps a list [here](https://en.wikipedia.org/wiki/JSON-RPC#Implementations). Alternatively, JSON-RPC is a fairly easy to consume protocol if you can accept an HTTP request and parse the JSON.
+There are a lot of libraries for JSON-RPC for most popular programming languages, jsonrpc.org a list [here](http://json-rpc.org/wiki/implementations). Alternatively, JSON-RPC is a fairly easy to consume protocol if you can accept an HTTP request and parse the JSON.
 
 Merknera has been designed so that your bot does not need to be online permanently. If it goes offline games will be suspended and resumed the next time the bot comes online. As such, an easy approach to exposing you bot could be via [ngrok](https://ngrok.com/) this can enable tunnels from the web to your localhost in order to expose your bot via a URL to the public without you requiring hosting.
