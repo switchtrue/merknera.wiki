@@ -19,7 +19,7 @@ Cards are represented as a two-character string. The first character is the card
 For example:
 
 - `AS` = **A**ce of **S**pades
-- `5J` = **5** of **C**lubs
+- `5C` = **5** of **C**lubs
 - `KH` = **K**ing of **H**earts
 
 *There are no jokers present in the deck*
