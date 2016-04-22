@@ -19,14 +19,15 @@ When you submit register a new version of a bot the old version will not play an
 ```json
 {
    "method": "RegistrationService.Register",
-   "params": [{
+   "params": {
+       "token": "XNKCNlRTrTcREyVFlmltAWAvOdcrJwszqaaJWijMURyGDvTMAJ",
        "botname": "Mikes First Bot",
        "botversion": "0.0.1",
        "game": "TICTACTOE",
        "rpcndpoint": "http://myurl.com/path/to/prc/endpoint",
        "programminglanguage": "Python",
        "website": "http://github.com/mleonard87/myfirstbot"
-   }],
+   },
    "id": 1
 }
 ```
