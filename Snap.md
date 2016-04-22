@@ -2,7 +2,7 @@
 
 > Snap is a popular card game in which the object is to win all the cards. Gameplay is related to Egyptian Ratscrew. The game is often one of the first card games to be taught to children and is often played with special packs of cards featuring popular children's characters from television programmes or recent films. For older children, more complex packs exist, where the differences between cards are more subtle and penalties exist for falsely calling Snap. - [Wikipedia, Slapjack](https://en.wikipedia.org/wiki/Slapjack#Snap)
 
-This game is game tests little more than the latency of your program and is intended for part of a tutorial for Merknera. This is the easiest bot to implement and there is little you can do in terms of algorithmic sophistication to increase your bots chances of winning.
+This game is game tests little more than the latency of your program and is intended for part of a tutorial for Merknera. This is the easiest bot to implement and there is little you can do in terms of algorithmic sophistication to increase your bots chances of winning. There are no jokers in the deck.
 
 To implement a Snap, your bot must support receiving of RPCs - the current card pile will be passed to you each time `Snap.NextMove` is RPC'd and you need to return the whether or not you yell snap.
 
@@ -14,13 +14,15 @@ The RPCs you need to support are:
 
 ## Card Notation
 
-Cards are represented as a two-cahracter string. The first character is the card rank (**A**ce, **2**-**10**, **J**ack, **Q**ueen, **K**ing) followed by the suit (**C**lubs, **D**iamonds, **H**earts, **S**pades).
+Cards are represented as a two-character string. The first character is the card rank (**A**ce, **2**-**10**, **J**ack, **Q**ueen, **K**ing) followed by the suit (**C**lubs, **D**iamonds, **H**earts, **S**pades).
 
 For example:
 
 - `AS` = **A**ce of **S**pades
-- `5J` = **5** of **J**acks
+- `5J` = **5** of **C**lubs
 - `KH` = **K**ing of **H**earts
+
+*There are no jokers present in the deck*
 
 # Bot Registration
 
