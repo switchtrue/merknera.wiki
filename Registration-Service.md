@@ -47,7 +47,7 @@ When you submit register a new version of a bot the old version will not play an
 ```json
 {
   "result": {
-    "message": "Hello, Mikes First Bot, enjoy Tic-Tac-Toe!"
+    "message": "Hello, Mikes First Bot, good luck with Tic-Tac-Toe!"
   },
   "error": null,
   "id": 1
