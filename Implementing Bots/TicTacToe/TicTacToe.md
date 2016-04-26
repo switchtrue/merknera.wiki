@@ -32,7 +32,7 @@ The game board, when passed to you as the current game state will be represent a
 
 # Bot Registration
 
-To register your bot with Merknera you will need to call `RegistrationService.Register`. This must be called each time you bot starts up. Details of this RPC can be found [here](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister).
+To register your bot with Merknera you will need to call `RegistrationService.Register`. This must be called each time you bot starts up. Details of this RPC can be found [here](https://github.com/mleonard87/merknera/wiki/Registration-Service#registrationserviceregister).
 
 # RPCs
 
@@ -40,7 +40,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 ## Status.Ping
 
-`Status.Ping` will be invoked on your bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
+`Status.Ping` will be invoked on your bot to ensure that it is currently online. If it does not respond or the response is an error then your bot will be marked as offline until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/Registration-Service#registrationserviceregister) is called again for this bot. Whilst your bot is marked as offline no games will be played with it. Once it comes online again, games will resume.
 
 ##### Endpoint
 `POST /`
@@ -58,12 +58,12 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```
 
 ##### Response Body
-```json
+```javascript
 {
   "result": {
     "ping": "OK"
   },
-  "error": null,
+  "error": null, // Only present if an error occurs
   "id": 1
 }
 ```
@@ -82,7 +82,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 `Content-Type: application/json`
 
 ##### Request Body
-```json
+```javascript
 {
    "method": "TicTacToe.NextMove",
    "params": {
@@ -101,12 +101,12 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 
 ##### Response Body
-```json
+```javascript
 {
    "result": {
        "position": 7
    },
-   "error": null,
+   "error": null, // Only present if an error occurs
    "id": 1
 }
 ```
@@ -125,7 +125,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 `Content-Type: application/json`
 
 ##### Request Body
-```json
+```javascript
 {
    "method": "TicTacToe.Complete",
    "params": {
@@ -145,12 +145,12 @@ Your bot must support the following RPCs on the same URL endpoint.
 | `gamestate`     | An array indicating the final game state of where plays have been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
 
 ##### Response Body
-```json
+```javascript
 {
    "result": {
        "status": "OK"
    },
-   "error": null,
+   "error": null, // Only present if an error occurs
    "id": 1
 }
 ```
@@ -169,7 +169,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 `Content-Type: application/json`
 
 ##### Request Body
-```json
+```javascript
 {
    "method": "TicTacToe.Error",
    "params": {
@@ -187,12 +187,12 @@ Your bot must support the following RPCs on the same URL endpoint.
 | `errorcode` | A code indicating the type of error that occurred. |
 
 ##### Response Body
-```json
+```javascript
 {
    "result": {
        "status": "OK"
    },
-   "error": null,
+   "error": null, // Only present if an error occurs
    "id": 1
 }
 ```
