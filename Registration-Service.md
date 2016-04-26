@@ -24,21 +24,24 @@ When you submit register a new version of a bot the old version will not play an
        "botname": "Mikes First Bot",
        "botversion": "0.0.1",
        "game": "TICTACTOE",
-       "rpcndpoint": "http://myurl.com/path/to/prc/endpoint",
+       "rpcendpoint": "http://myurl.com/path/to/prc/endpoint",
        "programminglanguage": "Python",
-       "website": "http://github.com/mleonard87/myfirstbot"
+       "website": "http://github.com/mleonard87/myfirstbot",
+       "description": "A simple algorithm that picks randomly from the available spaces."
    },
    "id": 1
 }
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `BotName`       | The name of this bot, this must be globally unique with Merknera. An error will be returned if this is not unique. |
-| `BotVersion`     | A string representing the currently version of your bot. You may use any versioning system you wish bu [SemVer](http://semver.org/) is recommended. When a new version of the same bot is registered older versions of the bot will not play any new games. |
-| `Game` | The mnemonic for the game you are registering. The mnemonic can be found on the implementation page for each game. The the mnemonic is not valid a error will be returned. |
-| `RPCEndpoint` | The URL endpoint of your bot to wish RPC requests will be made. |
-| `ProgrammingLangauge` | The programming language used to build this bot |
-| `Website` *(optional)* | A URL to a website with information about the bot, for example if the bot is open source you can put a gitHub URL here. |
+| `token`       | This is your unique user token, for now please see Mike on how to obtain this, but you will be able to do this via the website eventually. |
+| `botname`       | The name of this bot, this must be globally unique with Merknera. An error will be returned if this is not unique. |
+| `botversion`     | A string representing the currently version of your bot. You may use any versioning system you wish bu [SemVer](http://semver.org/) is recommended. When a new version of the same bot is registered older versions of the bot will not play any new games. |
+| `game` | The mnemonic for the game you are registering. The mnemonic can be found on the implementation page for each game. The the mnemonic is not valid a error will be returned. |
+| `rpcendpoint` | The URL endpoint of your bot to wish RPC requests will be made. |
+| `programminglangauge` | The programming language used to build this bot |
+| `website` *(optional)* | A URL to a website with information about the bot, for example if the bot is open source you can put a gitHub URL here. |
+| `description` *(optional)* | A description of your bot - you could include here a brief overview of the algorithm you are using. |
 
 ##### Response Body
 ```json
