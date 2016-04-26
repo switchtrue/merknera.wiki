@@ -88,16 +88,16 @@ Your bot must support the following RPCs on the same URL endpoint.
    "params": {
        "gameid": 78,
        "mark": "X",
-       "gamestate": ["O", "X", "O", null, "O", null, null, "X", null]
+       "gamestate": ["O", "X", "O", "", "O", "", "", "X", ""]
    },
    "id": 1
 }
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `GameId`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
-| `Mark`         | The mark that has been allocated to you either "X" or "O". |
-| `GameState`     | An array indicating where plays have currently been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
+| `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `mark`         | The mark that has been allocated to you either "X" or "O". |
+| `gamestate`     | An array indicating where plays have currently been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. Empty strings will be passed for spaces that have not yet been played. |
 
 
 ##### Response Body
@@ -132,7 +132,7 @@ Your bot must support the following RPCs on the same URL endpoint.
        "gameid": 21,
        "winner": true,
        "mark": "X",
-       "gamestate": ["O", "X", "O", null, "O", "X", "O", "X", null]
+       "gamestate": ["O", "X", "O", "", "O", "X", "O", "X", ""]
    },
    "id": 1
 }
@@ -142,7 +142,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 | `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.Complete` within the same game. |
 | `winner` | `true` or `false` - `true` if you won the game, `false` if you lost the game. |
 | `mark`         | The mark that has been allocated to you either "X" or "O". |
-| `gamestate`     | An array indicating the final game state of where plays have been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. |
+| `gamestate`     | An array indicating the final game state of where plays have been made. Index 0 of the array is the top left most space on the board and the 8th index bottom right most space. See the above game board diagram above for number positions. Empty strings will be used for spaces that have not been played. |
 
 ##### Response Body
 ```javascript
