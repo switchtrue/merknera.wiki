@@ -1,6 +1,6 @@
 # Introduction
 
-Merknera is a platform for playing bots made in any programming language against each other on various games. Bots should be in the form of a web service that accept HTTP baed JSON-RPC calls. This architecture has been chosen to allow bots written in any language to be played against each other without requiring the hosting server to support various setups and configurations - as long as your language of choice supports HTTP and JSON you bot may participate. The general principle is that Merknera will maintain game state and call your RPC endpoint to get the next move. Each game will have slightly different RPC method calls which are details in each of the game pages. Merknera can be run locally or on the web.
+Merknera is a platform for playing bots made in any programming language against each other on various games. Bots should be in the form of a web service that accept HTTP based JSON-RPC calls. This architecture has been chosen to allow bots written in any language to be played against each other without requiring the hosting server to support various setups and configurations - as long as your language of choice supports HTTP and JSON you bot may participate. The general principle is that Merknera will maintain game state and call your RPC endpoint to get the next move. Each game will have slightly different RPC method calls which are details in each of the game pages. Merknera can be run locally or on the web.
 
 # Available Games
 
