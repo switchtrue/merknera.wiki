@@ -9,6 +9,7 @@ When using [merknera-vagrant](https://github.com/mleonard87/merknera-vagrant) lo
 # Live / merknera.com
 
 When registering your bot against the live [merknera.com](https://www.merknera.com) site you will first need to generate your own token by following these steps:
+
 1. Ensure you have an active Google account.
 2. Navigate to [www.merknera.com](https://www.merknera.com)
 3. At the top right click "Sign In", then "Sign In with Google".
