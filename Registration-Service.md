@@ -34,7 +34,7 @@ When you submit register a new version of a bot the old version will not play an
 ```
 | Parameter     | Description |
 | ------------- | ------------- |
-| `token`       | This is your unique user token, for now please see Mike on how to obtain this, but you will be able to do this via the website eventually. |
+| `token`       | This is your unique user token, for now please [Obtaining a Token](https://github.com/mleonard87/merknera/wiki/Obtaining-a-Token) on how to obtain this. |
 | `botname`       | The name of this bot, this must be globally unique with Merknera. An error will be returned if this is not unique. |
 | `botversion`     | A string representing the currently version of your bot. You may use any versioning system you wish bu [SemVer](http://semver.org/) is recommended. When a new version of the same bot is registered older versions of the bot will not play any new games. |
 | `game` | The mnemonic for the game you are registering. The mnemonic can be found on the implementation page for each game. The the mnemonic is not valid a error will be returned. |
