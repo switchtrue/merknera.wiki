@@ -18,6 +18,7 @@ When you submit register a new version of a bot the old version will not play an
 ##### Request Body
 ```json
 {
+   "jsonrpc": "2.0",
    "method": "RegistrationService.Register",
    "params": {
        "token": "XNKCNlRTrTcREyVFlmltAWAvOdcrJwszqaaJWijMURyGDvTMAJ",
@@ -46,11 +47,12 @@ When you submit register a new version of a bot the old version will not play an
 ##### Response Body
 ```json
 {
-  "result": {
-    "message": "Hello, Mikes First Bot, good luck with Tic-Tac-Toe!"
-  },
-  "error": null,
-  "id": 1
+   "jsonrpc": "2.0",
+   "result": {
+     "message": "Hello, Mikes First Bot, good luck with Tic-Tac-Toe!"
+   },
+   "error": null,
+   "id": 1
 }
 ```
 | Result        | Description   |
