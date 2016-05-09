@@ -51,6 +51,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Request Body
 ```json
 {
+   "jsonrpc": "2.0",
    "method": "Status.Ping",
    "params": null,
    "id": 1
@@ -60,11 +61,12 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Response Body
 ```javascript
 {
-  "result": {
-    "ping": "OK"
-  },
-  "error": null, // Only present if an error occurs
-  "id": 1
+   "jsonrpc": "2.0",
+   "result": {
+     "ping": "OK"
+   },
+   "error": null, // Only present if an error occurs
+   "id": 1
 }
 ```
 | Result | Description |
@@ -84,6 +86,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Request Body
 ```javascript
 {
+   "jsonrpc": "2.0",
    "method": "TicTacToe.NextMove",
    "params": {
        "gameid": 78,
@@ -103,6 +106,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Response Body
 ```javascript
 {
+   "jsonrpc": "2.0",
    "result": {
        "position": 7
    },
@@ -127,6 +131,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Request Body
 ```javascript
 {
+   "jsonrpc": "2.0",
    "method": "TicTacToe.Complete",
    "params": {
        "gameid": 21,
@@ -147,6 +152,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Response Body
 ```javascript
 {
+   "jsonrpc": "2.0",
    "result": {
        "status": "OK"
    },
@@ -171,6 +177,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Request Body
 ```javascript
 {
+   "jsonrpc": "2.0",
    "method": "TicTacToe.Error",
    "params": {
        "gameid": 21,
@@ -189,6 +196,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 ##### Response Body
 ```javascript
 {
+   "jsonrpc": "2.0",
    "result": {
        "status": "OK"
    },
