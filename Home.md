@@ -11,7 +11,7 @@ The following games are currently supported by Merknera and full implementation 
 
 # Getting Started
 
-Follow the [tutorial for creating a node.js Snap](https://github.com/mleonard87/merknera/wiki/Snap-Tutorial) bot.
+Tutorial coming soon!!!
 
 # JSON-RPC
 
