@@ -14,5 +14,5 @@ When registering your bot against the live [merknera.com](https://www.merknera.c
 2. Navigate to [www.merknera.com](https://www.merknera.com)
 3. At the top right click "Sign In", then "Sign In with Google".
 4. Accept the application access in the window that appears.
-5. The "Sign In" button should now say your name, click this and select "My Account".
+5. The "Sign In" button should now say your name, click this and select "Tokens".
 6. In the green box enter a description for your token and click "Generate Token".
