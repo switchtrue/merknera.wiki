@@ -231,7 +231,7 @@ You can now test this in the same way as `Status.Ping` and `TicTacToe.NextMove` 
 }
 ```
 
-And expect a response of:
+And expect a response of the following and a message at the command line of `TicTacToe.Complete: gameid: 21, mark: X, winner: true, gamestate: O,X,O,,O,X,O,X,`.
 ```json
 {
   "jsonrpc": "2.0",
@@ -241,4 +241,3 @@ And expect a response of:
   }
 }
 ```
-
