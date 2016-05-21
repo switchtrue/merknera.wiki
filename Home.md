@@ -11,7 +11,7 @@ The following games are currently supported by Merknera and full implementation 
 
 # Getting Started
 
-Tutorial coming soon!!!
+Follow the [Tic-Tac-Toe tutorial](https://github.com/mleonard87/merknera/wiki/Tutorial:-Creating-a-TicTacToe-Bot) to become familiar with how Merknera works.
 
 # JSON-RPC
 
