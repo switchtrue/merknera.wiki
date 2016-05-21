@@ -94,9 +94,9 @@ If you followed the above steps and got the above result then everything worked 
 ## TicTacToe.NextMove
 
 This method is responsible for taking in the current game state and returning your bots next move.
-Full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/TicTacToe#tictactoenextmove)
+Full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/TicTacToe#tictactoenextmove).
 
-1. Add the following code to jayson.server alongside "Status.Ping"
+1. Add the following code to jayson.server after "Status.Ping"
 ```javascript
 var server = jayson.server({
   ...
@@ -193,3 +193,52 @@ Run the same test as we did before in Postman for `TicTacToe.NextMove`. This tim
   }
 }
 ```
+
+## TicTacToe.Complete
+
+This method is called when a player has won the game or a draw has been found. You will be passed the game ID of the completed game, whether or not you were the winner, the final gamestate and the mark you were played (either "X" or "O"). This is really just a notification so the response does not matter too much.
+Full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/TicTacToe#tictactoecomplete).
+
+1. Add the following code to jayson.server after "TicTacToe.NextMove".
+```javascript
+  "TicTacToe.Complete": function(gameid, mark, winner, gamestate, callback) {
+    // Write a log to the console so that we can see that this RPC method was
+    // called and what the parameters.
+    console.log("TicTacToe.Complete: gameid: " + gameid + ", mark: " + mark + ", winner: " + winner + ", gamestate: " + gamestate);
+
+    // Invoke the callback that will respond to the client.
+    callback(
+      null,
+      { status: "OK" } // Return status: "OK" to indicate we recieved the message.
+    );
+  }
+```
+
+When adding this, don't forget to add a comma after the closing `}` of "TicTacToe.NextMove".
+
+You can now test this in the same way as `Status.Ping` and `TicTacToe.NextMove` with a request body of:
+```json
+{
+   "jsonrpc": "2.0",
+   "method": "TicTacToe.Complete",
+   "params": {
+       "gameid": 21,
+       "winner": true,
+       "mark": "X",
+       "gamestate": ["O", "X", "O", "", "O", "X", "O", "X", ""]
+   },
+   "id": 1
+}
+```
+
+And expect a response of:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "status": "OK"
+  }
+}
+```
+
