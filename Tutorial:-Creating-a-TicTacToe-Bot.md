@@ -152,4 +152,44 @@ We can now test this method using Postman - this is mostly the same as when test
 
 ### Enhancing the game play logic.
 
-Currently the bot is hard-coded to always respond in position `0`. This will cause an error if player has already played this move.
+Currently the bot is hard-coded to always respond in position `0`. This will cause an error with Merknera if player has already played this move.
+
+This tutorial will now enhance this logic to a point where it does not error but it will achieve this with a crude method and you should aim to enhance this once you have completed the tutorial. The method implemented in this tutorial will simply find the first available space and play that space.
+
+1. Change your `TicTacToe.NextMove` function to the following:
+```javascript
+  "TicTacToe.NextMove": function(gameid, mark, gamestate, callback) {
+    // Write a log to the console so that we can see that this RPC method was
+    // called and what the parameters.
+    console.log("TicTacToe.NextMove: gameid: " + gameid + ", mark: " + mark + ", gamestate: " + gamestate);
+
+    // Create a variable to store the position the bot will play.
+    var position;
+    // Loop through each position in the game state.
+    for (var i = 0; i < gamestate.length; i++) {
+      // If the position in the game state is an empty string then it has not
+      // yet been played so take this as out position.
+      if (gamestate[i] === "") {
+        // Set the position to the empty space we've found and break out of the loop.
+        position = i;
+        break;
+      }
+    }
+    // Invoke the callback that will respond to the client.
+    callback(
+      null,
+      { position: position } // Return the position we just calculated.
+    );
+  }
+```
+
+Run the same test as we did before in Postman for `TicTacToe.NextMove`. This time, however, the position should be the first available space which is 3. The response should be as follows.
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "position": 3
+  }
+}
+```
