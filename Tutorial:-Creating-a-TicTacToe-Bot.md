@@ -17,6 +17,17 @@ You will need to have the following software download and installed before conti
 1. Create a new directory and navigate to it at the command line.
 2. Run `npm init` and following the on-screen instructions.
 3. Run `npm install json-rpc2 --save` to install and add the dependency to our package.json file created for us in step 2.
+4. Modify `package.json` so that the `scripts` section looks like the following. (if `scripts` doesn't exist then add it):
+
+```javascript
+{
+  ...
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "DEBUG=jsonrpc node index.js"
+  },
+  ...
+```
 
 # Server Implementation
 
@@ -30,4 +41,3 @@ Status.Ping is called whenever the Merknera server starts to find out which bots
 Full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/TicTacToe#statusping)
 
 We need to be able to accept a method of `Status.Ping` with no parameters and return with a result of `"ping": "OK"`.
-
