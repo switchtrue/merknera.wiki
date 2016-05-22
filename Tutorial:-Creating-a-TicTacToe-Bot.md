@@ -291,3 +291,60 @@ And expect a response of the following and a message at the command line of `Tic
   }
 }
 ```
+
+## Server Implementation Complete
+
+That's it! The implementation of the server is now complete no we want to register our bot with Merknera and play some games. 
+
+# Client Implementation
+
+Your bot acts as a client and Merknera as the server when registering your bot to play games. You do this by making a JSON-RPC call to the `RegistrationService.Register` method on Merknera.
+
+Once we have done this we cant then go on to registering with Merknera and playing our first games.
+
+## RegistrationService.Register
+
+Bot registration should be called every time your bot starts up, this lets Merknera know that you're online and also allows Merknera to update any information relating to your bot such as its URL and its version.
+More information and full ARPC documentation for the Registration Service can be found [here](https://github.com/mleonard87/merknera/wiki/Registration-Service).
+
+The `jayson` library we are using to handle JSON-RPC also make client requests simple.
+
+1. Add the following code after the `var jayson = require('jayson');` line at the top of the file and before `var server = jayson.server({`
+```javascript
+// Create the HTTPS client object to Merknera.
+var client = jayson.client.https({
+  hostname: 'api.merknera.com',
+  path: '/rpc',
+  method: 'POST'
+});
+
+// Configure the registrations parameters.
+var registrationParams = {
+  "token": "TODO", // API token as generated from www.merknera.com
+  "botname": "TODO", // The name you want to give to your bot. This must be unique.
+  "botversion": "0.0.1",
+  "game": "TICTACTOE",
+  "rpcendpoint": "TODO", // The URL that your bot is running on. We'll use ngrok for the tutorial.
+  "programminglanguage": "JavaScript",
+  "description": "My first TicTacToe bot created from the tutorial."
+};
+
+// Make the client request to the registration service RPC endpoint and log
+// the response message.
+client.request('RegistrationService.Register', registrationParams, function(err, response) {
+  if(err) throw err;
+  console.log(response.result.message);
+});
+```
+
+2. Now go to a new command line window and type `ngrok http 3000`. This will run ngrok and create a secure tunnel into your PC on port 3000. ngrok will display various URLs are the command line. Use the http forwarding one - it will look like this: `http://e25620cb.ngrok.io`
+3. In index.js edit the registrationParams object to complete the TODOs. Fill out the`rpcendpoint` with the forarding URL from ngrok, give your bot a name and get a token from [merknera](www.merknera.com) by following the [Obtaning a Token guide](https://github.com/mleonard87/merknera/wiki/Obtaining-a-Token).
+4. Run your bot with `node index.js` you bot should register and begin playing games!
+
+# Next Steps
+
+You have now successfully created your first bot! However, there are still some improvement you can make that will be left as an exercise to the reader.
+
+* You can modify the logic used to play the game in the `TicTacToe.NextMove` RPC handler to make your bot more competitive. 
+* Currently this bot only works if your PC is online and ngrok is running. You might want to look at hosting your bot on a free service such as [Heroku]().
+
