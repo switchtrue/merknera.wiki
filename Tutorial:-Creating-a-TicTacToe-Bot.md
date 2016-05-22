@@ -11,6 +11,7 @@ You will need to have the following software download and installed before conti
  - [node.js](https://nodejs.org)
  - [Postman](https://chrome.google.com/webstore/detail/postman/fhbjgbiflinjbdggehcddcbncdddomop?hl=en)
  - [ngrok](https://ngrok.com/)
+ - A Google account (used to obtain an API token)
 
 # Setting Up
 
@@ -64,11 +65,11 @@ This code registers the Status.Ping method and returns `ping: "OK"` when called.
 
 We can now test this method using Postman.
 
-1. Launch your server by typing `node index.js` at the command line
+1. Launch your server by typing `node index.js` at the command line.
 2. Launch Postman an create a new request.
-3. Click on the "GET" drop down and change it to "POST"
+3. Click on the "GET" drop down and change it to "POST".
 4. In the request URL enter `http://localhost:3000`.
-5. Click on the "Headers" tab and add a header with a "key" of `Content-Type` and a "value" of `application/json`
+5. Click on the "Headers" tab and add a header with a "key" of `Content-Type` and a "value" of `application/json`.
 6. Click on the "Body" tab and select the "raw" radio button option.
 7. Paste the following into the body in Postman.
 ```json
@@ -120,11 +121,11 @@ This code registers the TicTacToe.NextMove method. This method accepts the curre
 
 We can now test this method using Postman - this is mostly the same as when testing `Status.Ping`.
 
-1. Launch your server by typing `node index.js` at the command line
+1. Launch your server by typing `node index.js` at the command line - kill it first if it is already running.
 2. Launch Postman an create a new request.
-3. Click on the "GET" drop down and change it to "POST"
+3. Click on the "GET" drop down and change it to "POST".
 4. In the request URL enter `http://localhost:3000`.
-5. Click on the "Headers" tab and add a header with a "key" of `Content-Type` and a "value" of `application/json`
+5. Click on the "Headers" tab and add a header with a "key" of `Content-Type` and a "value" of `application/json`.
 6. Click on the "Body" tab and select the "raw" radio button option.
 7. Paste the following into the body in Postman.
 ```json
@@ -183,7 +184,7 @@ This tutorial will now enhance this logic to a point where it does not error but
   }
 ```
 
-Run the same test as we did before in Postman for `TicTacToe.NextMove`. This time, however, the position should be the first available space which is 3. The response should be as follows.
+Run the same test as we did before in Postman for `TicTacToe.NextMove`. This time, however, the position should be the first available space which is 3. Ensure to restart your server with `node index.js` if it is still running to load your latest modifications. The response should be as follows.
 ```json
 {
   "jsonrpc": "2.0",
@@ -196,7 +197,7 @@ Run the same test as we did before in Postman for `TicTacToe.NextMove`. This tim
 
 ## TicTacToe.Complete
 
-This method is called when a player has won the game or a draw has been found. You will be passed the game ID of the completed game, whether or not you were the winner, the final gamestate and the mark you were played (either "X" or "O"). This is really just a notification so the response does not matter too much.
+This method is called when a player has won the game or a draw has been found. You will be passed the game ID of the completed game, whether or not you were the winner, the final gamestate and the mark you were played (either "X" or "O"). This is really just a notification so the response does not matter too much. We will just log a message to the command line when a game is completed.
 Full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/TicTacToe#tictactoecomplete).
 
 1. Add the following code to jayson.server after "TicTacToe.NextMove".
@@ -209,14 +210,14 @@ Full documentation can be found [here](https://github.com/mleonard87/merknera/wi
     // Invoke the callback that will respond to the client.
     callback(
       null,
-      { status: "OK" } // Return status: "OK" to indicate we recieved the message.
+      { status: "OK" } // Return status: "OK" to indicate we received the message.
     );
   }
 ```
 
 When adding this, don't forget to add a comma after the closing `}` of "TicTacToe.NextMove".
 
-You can now test this in the same way as `Status.Ping` and `TicTacToe.NextMove` with a request body of:
+You can now test this in the same way as `Status.Ping` and `TicTacToe.NextMove` with a request body as below. Ensure to restart your server with `node index.js` if it is still running to load your latest modifications.
 ```json
 {
    "jsonrpc": "2.0",
@@ -232,6 +233,55 @@ You can now test this in the same way as `Status.Ping` and `TicTacToe.NextMove` 
 ```
 
 And expect a response of the following and a message at the command line of `TicTacToe.Complete: gameid: 21, mark: X, winner: true, gamestate: O,X,O,,O,X,O,X,`.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "status": "OK"
+  }
+}
+```
+
+## TicTacToe.Error
+
+When your bot causes an error (for example, playing a move that has already been played) Merknera will mark you bot as error and games will cease to be played until you bot is re-registered (we'll get that that soon). Merknera will also call TicTacToe.Error with an error message so that you can diagnose any issues. For this bot we will just log the error to the command line and it will work very similar to `TicTacToe.Complete`.
+Full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/TicTacToe#tictactoeerror).
+
+1. Add the following code to jayson.server after "TicTacToe.Complete".
+```javascript
+  "TicTacToe.Error": function(gameid, message, errorcode, gamestate, callback) {
+    // Write a log to the console so that we can see that this RPC method was
+    // called and what the parameters.
+    console.log("TicTacToe.Error: gameid: " + gameid + ", errorcode: " + errorcode + ", message: " + message);
+
+    // Invoke the callback that will respond to the client.
+    callback(
+      null,
+      { status: "OK" } // Return status: "OK" to indicate we received the message.
+    );
+  }  
+```
+
+When adding this, don't forget to add a comma after the closing `}` of "TicTacToe.Complete".
+
+You can now test this in the same way as `TicTacToe.Complete` with a request body as below. Ensure to restart your server with `node index.js` if it is still running to load your latest modifications.
+```json
+{
+   "jsonrpc": "2.0",
+   "method": "TicTacToe.Error",
+   "params": {
+       "gameid": 21,
+       "message": "You played an invalid move, 'X' was already played here.",
+       "errorcode": 1548
+   },
+   "id": 1
+}
+```
+
+And expect a response of the following and a message at the command line of `TicTacToe.Error: gameid: 21, errorcode: 1548, message: You played an invalid move, 'X' was already played here.`.
+
 ```json
 {
   "jsonrpc": "2.0",
