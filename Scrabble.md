@@ -10,8 +10,8 @@ The RPCs you need to support are:
 
 - [Status.Ping](#statusping-client)
 - [Scrabble.NewGame](#scrabblenewgame-server)
-- [Scrabble.Ready](#scrabbleready-server)
-- Scrabble.NextMove
+- [Scrabble.Ready](#scrabbleready-client)
+- [Scrabble.NextMove](#scrabbleready-client)
 - Scrabble.Complete
 - Scrabble.Error
 
