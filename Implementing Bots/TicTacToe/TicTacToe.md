@@ -34,6 +34,8 @@ The game board, when passed to you as the current game state will be represent a
 
 To register your bot with Merknera you will need to call `RegistrationService.Register`. This must be called each time you bot starts up. Details of this RPC can be found [here](https://github.com/mleonard87/merknera/wiki/Registration-Service#registrationserviceregister).
 
+Use `TICTACTOE` as the value of the `game` property in the Register request body.
+
 # RPCs
 
 Your bot must support the following RPCs on the same URL endpoint.
@@ -83,9 +85,9 @@ Your bot must support the following RPCs on the same URL endpoint.
    "id": 1
 }
 ```
-| Result | Description |
-| ------ | ------------|
-| -      | The position of your next move according for the game board diagram above. |
+| Result          | Description |
+| --------------- | ------------|
+| `position`      | The position of your next move according for the game board diagram above. |
 
 ## TicTacToe.Complete
 
