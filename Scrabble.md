@@ -27,7 +27,7 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 ## Status.Ping
 
-With` this request your bot acts as the client.
+With this request your bot acts as the client.
 
 `Status.Ping` will be invoked on your bot to ensure that it is currently online. This RPC is standard across all bots and full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/Status.Ping).
 
