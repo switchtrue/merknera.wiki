@@ -8,9 +8,9 @@ To implement a Tic-Tac-Toe, your bot must support receiving of RPCs - the curren
 
 The RPCs you need to support are:
 
-- [Status.Ping](#statusping)
-- [Scrabble.NewGame](#scrabblenewgame)
-- Scrabble.Ready
+- [Status.Ping](#statusping-client)
+- [Scrabble.NewGame](#scrabblenewgame-server)
+- [Scrabble.Ready](#scrabbleready-server)
 - Scrabble.NextMove
 - Scrabble.Complete
 - Scrabble.Error
@@ -25,7 +25,7 @@ Use `SCRABBLE` as the value of the `game` property in the Register request body.
 
 Your bot must support the following RPCs on the same URL endpoint.
 
-## Status.Ping
+## Status.Ping (client)
 
 With this request your bot acts as the client.
 
@@ -60,7 +60,7 @@ With this request your bot acts as the server.
             "url": "https://assets.merknera.com/scrabble/dictionary_sowpods.txt"
         },
         "letters": {
-            "sha1": "d2ddb0a031d434931cb96dcfa135eda56c7e4a7c",
+            "sha1": "76d20712668ae0eb85d825b93acb71875a059a00",
             "url": "https://assets.merknera.com/scrabble/letters_standard.json"
         } 
     },
@@ -97,7 +97,7 @@ With this request your bot acts as the server.
 
 With this request your bot acts as the client.
 
-If your bot was not ready to play when `Scrabble.NewGame` was called because you did not have a copy of all the relevant game files you would have responded with a `status` of `PREPARING`. To inform Merknera that you are now ready to play you should invoke `Scrabble.Ready`. As parameters you pass the hashes of the files you have downloaded for this game, Merknera will validate these hashes for you and return an error if they are not valid.
+If your bot was not ready to play when `Scrabble.NewGame` was called because you did not have a copy of all the relevant game files you would have responded with a `status` of `PREPARING`. To inform Merknera that you are now ready to play you should invoke `Scrabble.Ready`. As parameters you pass the hashes of the files you have downloaded for this game, Merknera will validate these hashes for you and return an error if they are not valid - this can help ensure that the files were not corrupted during transfer.
 
 ##### Endpoint
 `POST /`
@@ -114,7 +114,7 @@ If your bot was not ready to play when `Scrabble.NewGame` was called because you
         "gameid": 7,
         "gameboard": "d34898ec4cadc2b7b85da262e9320a9646655931",
         "dictionary": "caf2417c1d9fc2f2512922ae0514ebbc151fe789",
-        "letters": "d2ddb0a031d434931cb96dcfa135eda56c7e4a7c"
+        "letters": "76d20712668ae0eb85d825b93acb71875a059a00"
     },
     "id": 1
 }
@@ -141,3 +141,81 @@ If your bot was not ready to play when `Scrabble.NewGame` was called because you
 | Result | Description |
 | ------ | ------------|
 | status | Return `OK` if all of the hashes were present and correct. If there were any issues with the hashes then these will be returned in `error`. |
+
+## Scrabble.NextMove (server)
+
+With this request your bot acts as the server.
+
+`Scrabble.NextMove` will be called to get the type of play you wish to make and any tiles you wish to play. You will be passed the current state of the board and the tiles currently in your hand - you will always have 7 tiles in your hand so long as there are enough tiles left in the bag to facilitate this. This RPC will be called when it is your turn to play.
+
+The possible types of play are:
+- `PLAY`: This is taking your turn in the standard way and placing tiles on the board. You must supply one or more tiles that you wish to play or an error will occur. On your next turn you will have been given new tiles to return your hand to 7 tiles if there are enough tiles left in the bag. You may only place one set of tiles per turn and tiles must be played either horizontally or vertically.
+- `PASS`: If you are unable to make a word with the tiles in your hand you must `PASS`. No tiles are expected with this move type if are tiles are passed they will be ignored. This ends your turn and you may not place any tiles until the next turn.
+- `EXCHANGE`: If you are unable to make a move with the tiles in your hand you may exchange the tiles in your hand for new ones. You will have to nominate which tiles you wish to exchange (between 1 and 7 inclusive). This ends your turn and you may not place any tiles until the next turn.
+
+##### Endpoint
+`POST /`
+
+##### Headers
+`Content-Type: application/json`
+
+##### Request Body
+```javascript
+{
+   "jsonrpc": "2.0",
+   "method": "TicTacToe.NextMove",
+   "params": {
+       "gameid": 78,
+       "tiles": ["G", "T", "C", "D", "*", "A", "A"],
+       "gamestate": [
+            ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "C", "", "", "", "", "", "", ""],
+            ["", "", "", "P", "A", "S", "T", "A", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "L", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "C", "O", "U", "C", "H", "", "", ""],
+            ["", "", "", "", "", "", "", "U", "", "", "", "O", "", "", ""],
+            ["", "", "", "", "", "", "", "L", "", "", "", "U", "", "", ""],
+            ["", "", "", "", "", "", "", "A", "", "", "", "S", "O", "*", "T"],
+            ["", "", "", "", "", "", "", "T", "", "", "", "E", "", "", ""],
+            ["", "", "", "", "", "", "", "E", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+       ]
+   },
+   "id": 1
+}
+```
+| Parameter     | Description |
+| ------------- | ------------- |
+| `gameid`       | The ID of the current game. This will be the same for all calls of `TicTacToe.NextMove` within the same game. |
+| `tiles`         | An array of strings of the current tiles in your hand. `*` denotes a blank tile that can be used as a substitute for any letter. |
+| `gamestate`     | A 2D array of row and columns indicating any tile currently played in that position. `*` denotes a blank tile that can be used as a substitute for any letter. |
+
+##### Response Body
+```javascript
+{
+   "jsonrpc": "2.0",
+   "result": {
+       "type": "PLAY" // or "PASS" or "EXCHANGE"
+       
+       "exchangeTiles": ["I", "O", "G"] // Only for use with type = EXCHANGE
+
+       "playTiles": [
+           { "row": 4, "col": 4, "tile": "H" },
+           { "row": 5, "col": 4, "tile": "A" },
+           { "row": 7, "col": 4, "tile": "P" },
+           { "row": 8, "col": 4, "tile": "Y" }
+       ] // Only for use with type = PLAY
+   },
+   "error": null, // Only present if an error occurs
+   "id": 1
+}
+```
+| Result          | Description |
+| --------------- | ------------|
+| `type`      | The type of move you are going to make. Either `PLAY`, `PASS` or `EXCHANGE` as per the details above. |
+| `exchangeTiles` | If you are making a move of type `EXCHANGE` then you must supply the list of tiles you are exchanging. |
+| `playTiles` | If you are making a move of type `PLAY` then you must supply here a list of tiles you are play and in which position on the board. The rows and columns are both 0 indexed, that is, valid values for both `row` and `col` are 0-14 inclusive. The tiles played must be either in the same column or row (i.e. horizontal or vertical) and must be contiguous except for any tiles you are taking advantage of that are already on the board. |
