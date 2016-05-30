@@ -27,9 +27,13 @@ Your bot must support the following RPCs on the same URL endpoint.
 
 ## Status.Ping
 
+With` this request your bot acts as the client.
+
 `Status.Ping` will be invoked on your bot to ensure that it is currently online. This RPC is standard across all bots and full documentation can be found [here](https://github.com/mleonard87/merknera/wiki/Status.Ping).
 
-## Scrabble.NewGame
+## Scrabble.NewGame (server)
+
+With this request your bot acts as the server.
 
 `Scrabble.NewGame` will be invoked when a new game is scheduled and it will tell you basic details about the game - notably which game board, letters and dictionary are being used. For each of these you should check the SHA1 hash provided and download the file if you do not already have it. Files, along with their hashes, should be cached to save re-downloading them each time a game is played.
 
@@ -87,5 +91,4 @@ Your bot must support the following RPCs on the same URL endpoint.
 ```
 | Result | Description |
 | ------ | ------------|
-| status | Return `READY` if your bot already has all three files, otherwise return `PENDING` to indicate that you need time to download them - you should not download the files during the `Scrabble.NewGame` RPC processing. Whilst Merknera currently imposes no time limit on RPC calls it is anticipated that in the future it will. |
-
+| status | Return `READY` if your bot already has all three files, otherwise return `PENDING` to indicate that you need time to download them - you should not download the files during the `Scrabble.NewGame` RPC processing. Whilst Merknera currently imposes no time limit on RPC calls it is anticipated that in the future it will. Your bot will not start playing any moves until your bot invokes the `Scrabble.Ready` RPC call. |
