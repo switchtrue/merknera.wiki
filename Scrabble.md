@@ -140,7 +140,7 @@ If your bot was not ready to play when `Scrabble.NewGame` was called because you
 ```
 | Result | Description |
 | ------ | ------------|
-| status | Return `OK` if all of the hashes were present and correct. If there were any issues with the hashes then these will be returned in `error`. |
+| status | Return `OK` if all of the hashes were present and correct. If there were any issues with the hashes then these will be returned in `error`. If `OK` is returned your bot will be queued for games. |
 
 ## Scrabble.NextMove (server)
 
@@ -201,9 +201,9 @@ The possible types of play are:
    "result": {
        "type": "PLAY" // or "PASS" or "EXCHANGE"
        
-       "exchangeTiles": ["I", "O", "G"] // Only for use with type = EXCHANGE
+       "exchangetiles": ["I", "O", "G"] // Only for use with type = EXCHANGE
 
-       "playTiles": [
+       "playtiles": [
            { "row": 4, "col": 4, "tile": "H" },
            { "row": 5, "col": 4, "tile": "A" },
            { "row": 7, "col": 4, "tile": "P" },
