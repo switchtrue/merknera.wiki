@@ -1,6 +1,6 @@
 # Introduction
 
-In order to Merknera to better reason about the bots that are available all bots must implement the `Status.Ping` RPC. 
+In order to Merknera to better reason about the bots that are available all bots must implement the `Status.Ping` RPC. This also helps with RPC calls to services such as Heroku that go to sleep when idle. `Status.Ping` is called prior to every move and has a long 30 second timeout on it. This will wake up you Heroku instance if it is asleep prior to calling a move for a game.
 
 ## Status.Ping
 
