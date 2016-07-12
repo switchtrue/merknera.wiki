@@ -8,12 +8,12 @@ To implement a Tic-Tac-Toe, your bot must support receiving of RPCs - the curren
 
 The RPCs you need to support are:
 
-- [Status.Ping](#statusping-client)
-- [Scrabble.NewGame](#scrabblenewgame-server)
-- [Scrabble.Ready](#scrabbleready-client)
-- [Scrabble.NextMove](#scrabblenextmove-server)
-- Scrabble.Complete
-- Scrabble.Error
+- [Status.Ping (server)](#statusping-server)
+- [Scrabble.NewGame (server)](#scrabblenewgame-server)
+- [Scrabble.Ready (client)](#scrabbleready-client)
+- [Scrabble.NextMove (Server)](#scrabblenextmove-server)
+- Scrabble.Complete (server)
+- Scrabble.Error (server)
 
 # Bot Registration
 
@@ -23,9 +23,9 @@ Use `SCRABBLE` as the value of the `game` property in the Register request body.
 
 # RPCs
 
-Your bot must support the following RPCs on the same URL endpoint.
+Your bot must support the following RPCs on the same URL endpoint. All requests will be of the HTTP method `POST` and will send the `Content-Type: application/json` header.
 
-## Status.Ping (client)
+## Status.Ping (server)
 
 With this request your bot acts as the client.
 
@@ -36,12 +36,6 @@ With this request your bot acts as the client.
 With this request your bot acts as the server.
 
 `Scrabble.NewGame` will be invoked when a new game is scheduled and it will tell you basic details about the game - notably which game board, letters and dictionary are being used. For each of these you should check the SHA1 hash provided and download the file if you do not already have it. Files, along with their hashes, should be cached to save re-downloading them each time a game is played.
-
-##### Endpoint
-`POST /`
-
-##### Headers
-`Content-Type: application/json`
 
 ##### Request Body
 ```javascript
@@ -99,12 +93,6 @@ With this request your bot acts as the client.
 
 If your bot was not ready to play when `Scrabble.NewGame` was called because you did not have a copy of all the relevant game files you would have responded with a `status` of `PREPARING`. To inform Merknera that you are now ready to play you should invoke `Scrabble.Ready`. As parameters you pass the hashes of the files you have downloaded for this game, Merknera will validate these hashes for you and return an error if they are not valid - this can help ensure that the files were not corrupted during transfer.
 
-##### Endpoint
-`POST /`
-
-##### Headers
-`Content-Type: application/json`
-
 ##### Request Body
 ```javascript
 {
@@ -152,12 +140,6 @@ The possible types of play are:
 - `PLAY`: This is taking your turn in the standard way and placing tiles on the board. You must supply one or more tiles that you wish to play or an error will occur. On your next turn you will have been given new tiles to return your hand to 7 tiles if there are enough tiles left in the bag. You may only place one set of tiles per turn and tiles must be played either horizontally or vertically.
 - `PASS`: If you are unable to make a word with the tiles in your hand you must `PASS`. No tiles are expected with this move type if are tiles are passed they will be ignored. This ends your turn and you may not place any tiles until the next turn.
 - `EXCHANGE`: If you are unable to make a move with the tiles in your hand you may exchange the tiles in your hand for new ones. You will have to nominate which tiles you wish to exchange (between 1 and 7 inclusive). This ends your turn and you may not place any tiles until the next turn.
-
-##### Endpoint
-`POST /`
-
-##### Headers
-`Content-Type: application/json`
 
 ##### Request Body
 ```javascript
