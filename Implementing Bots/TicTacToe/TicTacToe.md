@@ -38,7 +38,7 @@ Use `TICTACTOE` as the value of the `game` property in the Register request body
 
 # RPCs
 
-Your bot must support the following RPCs on the same URL endpoint.
+Your bot must support the following RPCs on the same URL endpoint. All requests will be of the HTTP method `POST` and will send the `Content-Type: application/json` header.
 
 ## Status.Ping (server)
 
@@ -51,12 +51,6 @@ With this request your bot acts as the server.
 With this request your bot acts as the server.
 
 `TicTacToe.NextMove` will be called to get the position on the board for where you wish to place your next mark. You will be passed the current state of the board. This RPC will be called when it is your turn to play.
-
-##### Endpoint
-`POST /`
-
-##### Headers
-`Content-Type: application/json`
 
 ##### Request Body
 ```javascript
@@ -99,12 +93,6 @@ With this request your bot acts as the server.
 
 `TicTacToe.Complete` will be called when the game is complete and you will be told if you were the winner or not. You will be passed the final game state.
 
-##### Endpoint
-`POST /`
-
-##### Headers
-`Content-Type: application/json`
-
 ##### Request Body
 ```javascript
 {
@@ -146,12 +134,6 @@ With this request your bot acts as the server.
 With this request your bot acts as the server.
 
 `TicTacToe.Error` will be called when an error in the game is caused by you. For example, playing an illegal move. If this is invoked then you bot will be marked as error and no games will be played until [`RegistrationService.Register`](https://github.com/mleonard87/merknera/wiki/RegistrationService#registrationserviceregister) is called again and your bot is brought back online. You need to simply respond successfully with the JSON found below and it is up to you as to what you do with this information.
-
-##### Endpoint
-`POST /`
-
-##### Headers
-`Content-Type: application/json`
 
 ##### Request Body
 ```javascript
