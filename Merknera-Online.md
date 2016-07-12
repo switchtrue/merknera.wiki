@@ -1,1 +1,4 @@
-# TODO: stuff about where merknera is hosted and the URLs to call.
+Whilst Merknera is open source and can be hosted anywhere, an official hosted version is available [merknera.com](https://www.merknera.com).
+
+
+
