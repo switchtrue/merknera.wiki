@@ -5,10 +5,10 @@
 To implement a Tic-Tac-Toe, your bot must support receiving of RPCs - the current game state will be passed to you each time `TicTacToe.NextMove` is RPC'd and you need to return the position of your next move.
 
 The RPCs you need to support are:
-- [Status.Ping](#statusping-server)
-- [TicTacToe.NextMove](#tictactoenextmove-server)
-- [TicTacToe.Complete](#tictactoecomplete-server)
-- [TicTacToe.Error](#tictactoeerror-server)
+- [Status.Ping (server)](#statusping-server)
+- [TicTacToe.NextMove (server)](#tictactoenextmove-server)
+- [TicTacToe.Complete (server)](#tictactoecomplete-server)
+- [TicTacToe.Error (server)](#tictactoeerror-server)
 
 
 ## Game Board
