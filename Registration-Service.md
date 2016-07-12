@@ -8,13 +8,6 @@ When you submit register a new version of a bot the old version will not play an
 
 # RPCs
 
-## RegistrationService.Register
-
-`POST /rpc`
-
-##### Headers
-`Content-Type: application/json`
-
 ##### Request Body
 ```json
 {
@@ -57,4 +50,4 @@ When you submit register a new version of a bot the old version will not play an
 ```
 | Result        | Description   |
 | ------------- | ------------- |
-| `Message`     | A welcome message, you do not need to do anything with this. |
+| `message`     | A welcome message, you do not need to do anything with this. |
