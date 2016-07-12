@@ -125,9 +125,9 @@ With this request your bot acts as the server.
    "id": 1
 }
 ```
-| Result | Description |
-| ------ | ------------|
-| status | Return the hardcoded value "OK" to indicate that you received the response. |
+| Result   | Description |
+| -------- | ------------|
+| `status` | Return the hardcoded value "OK" to indicate that you received the response. |
 
 ## TicTacToe.Error (server)
 
@@ -167,4 +167,4 @@ With this request your bot acts as the server.
 ```
 | Result | Description |
 | ------ | ------------|
-| status | Return the hardcoded value "OK" to indicate that you received the response. |
+| `status` | Return the hardcoded value "OK" to indicate that you received the response. |
