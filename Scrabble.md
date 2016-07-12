@@ -1,6 +1,6 @@
 # Introduction
 
-## Scrabble is still a work in progress and is not yet supported on merknera.com!
+## Scrabble is still a working draft and is not yet supported on merknera.com. The specification below is subject to change.
 
 > Scrabble is a word game in which two to four players score points by placing tiles, each bearing a single letter, onto a gameboard which is divided into a 15×15 grid of squares. The tiles must form words which, in crossword fashion, flow left to right in rows or downwards in columns. The words must be defined in a standard dictionary. - [Wikipedia, Scrabble](https://en.wikipedia.org/wiki/Scrabble)
 
